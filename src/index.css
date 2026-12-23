@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ink: #090b0a;
+  --color-ink-2: #111512;
+  --color-paper: #f3f3ed;
+  --color-ash: #a0a69f;
+  --color-lime: #b7f36b;
+  --color-moss: #557c42;
+  --color-line: rgba(255, 255, 255, 0.1);
+
+  --font-display: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Manrope Variable', Manrope, system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --text-title: clamp(2.5rem, 6vw, 5.5rem);
+  --text-title--line-height: 0.98;
+  --text-title--letter-spacing: -0.04em;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4rem;
+    color-scheme: dark;
+    background: var(--color-ink);
+  }
+  body {
+    background: var(--color-ink);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-lime); color: var(--color-ink); }
+  :focus-visible { outline: 2px solid var(--color-lime); outline-offset: 4px; }
+  .on-paper :focus-visible { outline-color: var(--color-ink); }
+  button { cursor: pointer; }
+}
+
+/* Page gutter, shared by every section. */
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 90rem;
+  padding-inline: clamp(1.25rem, 4vw, 4rem);
+}
+
+/* Knitted preview: each stitch lights up in a wave from left to right. */
+.stitch { transition: stroke 0.5s ease; transition-delay: calc(var(--c) * 18ms); }
+.group:hover .stitch[data-tone='1'] { stroke: var(--color-lime); }
+.group:hover .stitch[data-tone='2'] { stroke: var(--color-paper); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}
